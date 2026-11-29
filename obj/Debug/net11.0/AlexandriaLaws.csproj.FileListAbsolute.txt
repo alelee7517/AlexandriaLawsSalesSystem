@@ -1,0 +1,16 @@
+C:\Users\alexr\SDC320\AlexandriaLaws\obj\Debug\net11.0\AlexandriaLaws.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\alexr\SDC320\AlexandriaLaws\obj\Debug\net11.0\AlexandriaLaws.AssemblyInfoInputs.cache
+C:\Users\alexr\SDC320\AlexandriaLaws\obj\Debug\net11.0\AlexandriaLaws.AssemblyInfo.cs
+C:\Users\alexr\SDC320\AlexandriaLaws\obj\Debug\net11.0\AlexandriaLaws.csproj.CoreCompileInputs.cache
+C:\Users\alexr\SDC320\AlexandriaLaws\bin\Debug\net11.0\AlexandriaLaws.exe
+C:\Users\alexr\SDC320\AlexandriaLaws\bin\Debug\net11.0\AlexandriaLaws.deps.json
+C:\Users\alexr\SDC320\AlexandriaLaws\bin\Debug\net11.0\AlexandriaLaws.runtimeconfig.json
+C:\Users\alexr\SDC320\AlexandriaLaws\bin\Debug\net11.0\AlexandriaLaws.runtimeconfig.dev.json
+C:\Users\alexr\SDC320\AlexandriaLaws\bin\Debug\net11.0\AlexandriaLaws.dll
+C:\Users\alexr\SDC320\AlexandriaLaws\bin\Debug\net11.0\AlexandriaLaws.pdb
+C:\Users\alexr\SDC320\AlexandriaLaws\obj\Debug\net11.0\AlexandriaLaws.dll
+C:\Users\alexr\SDC320\AlexandriaLaws\obj\Debug\net11.0\refint\AlexandriaLaws.dll
+C:\Users\alexr\SDC320\AlexandriaLaws\obj\Debug\net11.0\AlexandriaLaws.pdb
+C:\Users\alexr\SDC320\AlexandriaLaws\obj\Debug\net11.0\AlexandriaLaws.genruntimeconfig.cache
+C:\Users\alexr\SDC320\AlexandriaLaws\obj\Debug\net11.0\ref\AlexandriaLaws.dll
+C:\Users\alexr\SDC320\AlexandriaLaws\obj\Debug\net11.0\Alexandr.29262D93.Up2Date
