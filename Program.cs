@@ -1,306 +1,335 @@
 ﻿
+/*
+ * Name: Alexandria Laws
+ * Date: December 6, 2026
+ * Assignment: SDC320 Course Project - Database Implementation
+ * Description: Main application menu for the Small Business
+ *              Sales and Inventory Management System.
+ */
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace AlexandriaLaws
 {
-    internal class Program
+    public class Program
     {
-        static void Main(string[] args)
+        public static void Main(string[] args)
         {
+            // Create and initialize the SQLite database
+            SQLiteDatabase database = new SQLiteDatabase();
+            database.InitializeDatabase();
+
+            // Create inventory and sales managers
             InventoryManager inventory = new InventoryManager();
+            SaleDatabase saleDatabase = new SaleDatabase();
 
             List<Sale> sales = new List<Sale>();
 
-            int nextSaleID = 1;
-            int nextSaleItemID = 1;
+            int nextSaleID = saleDatabase.GetNextSaleID();
+int nextSaleItemID = saleDatabase.GetNextSaleItemID();
+
+            Console.WriteLine("==========================================");
+            Console.WriteLine(" SMALL BUSINESS SALES AND INVENTORY SYSTEM");
+            Console.WriteLine("             Alexandria Laws");
+            Console.WriteLine("==========================================");
 
             bool running = true;
 
             while (running)
             {
-                Console.Clear();
+                DisplayMainMenu();
 
-                Console.WriteLine("=================================");
-                Console.WriteLine(" SMALL BUSINESS SALES AND INVENTORY");
-                Console.WriteLine("=================================");
-                Console.WriteLine("1. Add Product");
-                Console.WriteLine("2. View Inventory");
-                Console.WriteLine("3. Update Product");
-                Console.WriteLine("4. Remove Product");
-                Console.WriteLine("5. Add Stock");
-                Console.WriteLine("6. Remove Stock");
-                Console.WriteLine("7. Check Low Stock");
-                Console.WriteLine("8. Record Sale");
-                Console.WriteLine("9. View Sales");
-                Console.WriteLine("10. Exit");
-                Console.WriteLine();
-                Console.Write("Select an option: ");
-
+                Console.Write("Enter your choice: ");
                 string choice = Console.ReadLine() ?? "";
 
-                switch (choice)
+                try
                 {
-                    case "1":
+                    switch (choice)
                     {
-                        Console.Write("Enter Product ID: ");
-                        int productID = int.Parse(Console.ReadLine()!);
+                        case "1":
+                            // Add a new product
+                            Console.Write("Enter Product ID: ");
+                            int productID = int.Parse(Console.ReadLine() ?? "0");
 
-                        Console.Write("Enter Product Name: ");
-                        string name = Console.ReadLine()!;
+                            Console.Write("Enter Product Name: ");
+                            string name = Console.ReadLine() ?? "";
 
-                        Console.Write("Enter Product Description: ");
-                        string description = Console.ReadLine()!;
+                            Console.Write("Enter Description: ");
+                            string description = Console.ReadLine() ?? "";
 
-                        Console.Write("Enter Product Price: ");
-                        decimal price = decimal.Parse(Console.ReadLine()!);
+                            Console.Write("Enter Price: ");
+                            decimal price = decimal.Parse(Console.ReadLine() ?? "0");
 
-                        Console.Write("Enter Quantity in Stock: ");
-                        int quantity = int.Parse(Console.ReadLine()!);
+                            Console.Write("Enter Quantity in Stock: ");
+                            int quantity = int.Parse(Console.ReadLine() ?? "0");
 
-                        try
-                        {
                             Product newProduct = new Product(
-                                productID, name, description, price, quantity);
+                                productID,
+                                name,
+                                description,
+                                price,
+                                quantity
+                            );
 
                             inventory.AddProduct(newProduct);
 
                             Console.WriteLine("Product added successfully!");
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine($"Error: {ex.Message}");
-                        }
+                            break;
 
-                        break;
-                    }
+                        case "2":
+                            // View all products
+                            Console.WriteLine("\n===== INVENTORY =====");
+                            inventory.DisplayInventory();
+                            break;
 
-                    case "2":
-                    {
-                        inventory.DisplayInventory();
-                        break;
-                    }
+                        case "3":
+                            // Update product information
+                            Console.Write("Enter Product ID to update: ");
+                            int updateID = int.Parse(Console.ReadLine() ?? "0");
 
-                    case "3":
-                    {
-                        Console.Write("Enter the Product ID to update: ");
-                        int productID = int.Parse(Console.ReadLine()!);
+                            Console.Write("Enter New Name: ");
+                            string newName = Console.ReadLine() ?? "";
 
-                        Console.Write("Enter the new Product Name: ");
-                        string name = Console.ReadLine()!;
+                            Console.Write("Enter New Description: ");
+                            string newDescription = Console.ReadLine() ?? "";
 
-                        Console.Write("Enter the new Description: ");
-                        string description = Console.ReadLine()!;
+                            Console.Write("Enter New Price: ");
+                            decimal newPrice = decimal.Parse(
+                                Console.ReadLine() ?? "0"
+                            );
 
-                        Console.Write("Enter the new Price: ");
-                        decimal price = decimal.Parse(Console.ReadLine()!);
-
-                        try
-                        {
                             inventory.UpdateProduct(
-                                productID, name, description, price);
+                                updateID,
+                                newName,
+                                newDescription,
+                                newPrice
+                            );
 
                             Console.WriteLine("Product updated successfully!");
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine($"Error: {ex.Message}");
-                        }
+                            break;
 
-                        break;
-                    }
+                        case "4":
+                            // Remove a product
+                            Console.Write("Enter Product ID to remove: ");
+                            int removeID = int.Parse(Console.ReadLine() ?? "0");
 
-                    case "4":
-                    {
-                        Console.Write("Enter the Product ID to remove: ");
-                        int productID = int.Parse(Console.ReadLine()!);
-
-                        try
-                        {
-                            inventory.RemoveProduct(productID);
+                            inventory.RemoveProduct(removeID);
 
                             Console.WriteLine("Product removed successfully!");
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine($"Error: {ex.Message}");
-                        }
+                            break;
 
-                        break;
-                    }
+                        case "5":
+                            // Add stock
+                            Console.Write("Enter Product ID: ");
+                            int addStockID = int.Parse(
+                                Console.ReadLine() ?? "0"
+                            );
 
-                    case "5":
-                    {
-                        Console.Write("Enter the Product ID: ");
-                        int productID = int.Parse(Console.ReadLine()!);
+                            Product? addProduct = inventory.Products
+                                .FirstOrDefault(
+                                    p => p.ProductID == addStockID
+                                );
 
-                        Console.Write("Enter the quantity to add: ");
-                        int quantity = int.Parse(Console.ReadLine()!);
+                            if (addProduct == null)
+                            {
+                                Console.WriteLine("Product not found.");
+                                break;
+                            }
 
-                        Product? product = inventory.Products
-                            .FirstOrDefault(p => p.ProductID == productID);
+                            Console.Write("Enter quantity to add: ");
+                            int addQuantity = int.Parse(
+                                Console.ReadLine() ?? "0"
+                            );
 
-                        try
-                        {
-                            if (product == null)
-                                throw new InvalidOperationException(
-                                    "Product not found.");
-
-                            product.AddStock(quantity);
+                            addProduct.AddStock(addQuantity);
+                            inventory.SaveProduct(addProduct);
 
                             Console.WriteLine("Stock added successfully!");
-                            Console.WriteLine(
-                                $"New quantity: {product.QuantityInStock}");
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine($"Error: {ex.Message}");
-                        }
+                            break;
 
-                        break;
-                    }
+                        case "6":
+                            // Remove stock
+                            Console.Write("Enter Product ID: ");
+                            int removeStockID = int.Parse(
+                                Console.ReadLine() ?? "0"
+                            );
 
-                    case "6":
-                    {
-                        Console.Write("Enter the Product ID: ");
-                        int productID = int.Parse(Console.ReadLine()!);
+                            Product? stockProduct = inventory.Products
+                                .FirstOrDefault(
+                                    p => p.ProductID == removeStockID
+                                );
 
-                        Console.Write("Enter the quantity to remove: ");
-                        int quantity = int.Parse(Console.ReadLine()!);
+                            if (stockProduct == null)
+                            {
+                                Console.WriteLine("Product not found.");
+                                break;
+                            }
 
-                        Product? product = inventory.Products
-                            .FirstOrDefault(p => p.ProductID == productID);
+                            Console.Write("Enter quantity to remove: ");
+                            int removeQuantity = int.Parse(
+                                Console.ReadLine() ?? "0"
+                            );
 
-                        try
-                        {
-                            if (product == null)
-                                throw new InvalidOperationException(
-                                    "Product not found.");
-
-                            product.RemoveStock(quantity);
+                            stockProduct.RemoveStock(removeQuantity);
+                            inventory.SaveProduct(stockProduct);
 
                             Console.WriteLine("Stock removed successfully!");
-                            Console.WriteLine(
-                                $"Remaining quantity: {product.QuantityInStock}");
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine($"Error: {ex.Message}");
-                        }
+                            break;
 
-                        break;
-                    }
+                        case "7":
+                            // Check low stock
+                            Console.WriteLine("\n===== LOW STOCK PRODUCTS =====");
 
-                    case "7":
-                    {
-                        Console.WriteLine("Low Stock Products:");
+                            List<Product> lowStockProducts =
+                                inventory.CheckLowStock();
 
-                        List<Product> lowStock =
-                            inventory.CheckLowStock();
-
-                        if (lowStock.Count == 0)
-                        {
-                            Console.WriteLine("No low-stock products found.");
-                        }
-                        else
-                        {
-                            foreach (Product product in lowStock)
+                            if (lowStockProducts.Count == 0)
                             {
-                                product.DisplayProduct();
-                                Console.WriteLine("-------------------------");
+                                Console.WriteLine(
+                                    "No products currently have low stock."
+                                );
                             }
-                        }
+                            else
+                            {
+                                foreach (Product product in lowStockProducts)
+                                {
+                                    product.DisplayProduct();
+                                }
+                            }
+                            break;
 
-                        break;
-                    }
+                        case "8":
+                            // Record a sale
+                            Console.Write("Enter Product ID: ");
+                            int saleProductID = int.Parse(
+                                Console.ReadLine() ?? "0"
+                            );
 
-                    case "8":
-                    {
-                        Console.Write("Enter the Product ID: ");
-                        int productID = int.Parse(Console.ReadLine()!);
+                            Product? saleProduct = inventory.Products
+                                .FirstOrDefault(
+                                    p => p.ProductID == saleProductID
+                                );
 
-                        Console.Write("Enter the quantity sold: ");
-                        int quantity = int.Parse(Console.ReadLine()!);
+                            if (saleProduct == null)
+                            {
+                                Console.WriteLine("Product not found.");
+                                break;
+                            }
 
-                        Product? product = inventory.Products
-                            .FirstOrDefault(p => p.ProductID == productID);
+                            Console.Write("Enter Quantity Sold: ");
+                            int quantitySold = int.Parse(
+                                Console.ReadLine() ?? "0"
+                            );
 
-                        try
-                        {
-                            if (product == null)
-                                throw new InvalidOperationException(
-                                    "Product not found.");
+                            if (quantitySold <= 0)
+                            {
+                                Console.WriteLine(
+                                    "Quantity sold must be greater than zero."
+                                );
+                                break;
+                            }
+
+                            if (quantitySold > saleProduct.QuantityInStock)
+                            {
+                                Console.WriteLine(
+                                    "Not enough stock available."
+                                );
+                                break;
+                            }
 
                             Sale sale = new Sale(nextSaleID);
 
                             SaleItem saleItem = new SaleItem(
                                 nextSaleItemID,
-                                product.ProductID,
-                                quantity,
-                                product.Price
+                                saleProduct.ProductID,
+                                quantitySold,
+                                saleProduct.Price
                             );
 
-                            product.RemoveStock(quantity);
+                            saleProduct.RemoveStock(quantitySold);
 
                             sale.AddSaleItem(saleItem);
+                            sale.CalculateTotal();
+
+                            // Save the sale and its item to SQLite
+                            saleDatabase.AddSale(sale, saleItem);
+
+                            // Save the updated inventory quantity
+                            inventory.SaveProduct(saleProduct);
+
                             sales.Add(sale);
 
                             nextSaleID++;
                             nextSaleItemID++;
 
                             Console.WriteLine("Sale recorded successfully!");
-                            sale.DisplaySale();
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine($"Error: {ex.Message}");
-                        }
-
-                        break;
-                    }
-
-                    case "9":
-                    {
-                        if (sales.Count == 0)
-                        {
                             Console.WriteLine(
-                                "No sales have been recorded yet.");
-                        }
-                        else
-                        {
-                            Console.WriteLine("===== SALES HISTORY =====");
+                                $"Sale Total: {sale.TotalAmount:C}"
+                            );
+                            break;
 
-                            foreach (Sale sale in sales)
-                            {
-                                sale.DisplaySale();
-                                Console.WriteLine("-------------------------");
-                            }
-                        }
+                        case "9":
+    // View all sales saved in the database
+    Console.WriteLine("\n===== SALES HISTORY =====");
 
-                        break;
-                    }
+    List<Sale> savedSales = saleDatabase.GetAllSales();
 
-                    case "10":
-                    {
-                        running = false;
-                        Console.WriteLine(
-                            "Thank you for using the system!");
-                        break;
-                    }
+    if (savedSales.Count == 0)
+    {
+        Console.WriteLine("No sales have been recorded.");
+    }
+    else
+    {
+        foreach (Sale recordedSale in savedSales)
+        {
+            recordedSale.DisplaySale();
+            Console.WriteLine("-------------------------");
+        }
+    }
 
-                    default:
-                    {
-                        Console.WriteLine(
-                            "Invalid selection. Try again.");
-                        break;
+    break;
+
+                        case "10":
+                            // Exit application
+                            running = false;
+                            Console.WriteLine(
+                                "Thank you for using the inventory system!"
+                            );
+                            break;
+
+                        default:
+                            Console.WriteLine(
+                                "Invalid choice. Please select 1 through 10."
+                            );
+                            break;
                     }
                 }
-
-                if (running)
+                catch (Exception ex)
                 {
-                    Console.WriteLine();
-                    Console.WriteLine("Press Enter to continue...");
-                    Console.ReadLine();
+                    Console.WriteLine($"Error: {ex.Message}");
                 }
+
+                Console.WriteLine();
             }
+        }
+
+        // Display the main application menu
+        private static void DisplayMainMenu()
+        {
+            Console.WriteLine("\n============== MAIN MENU ==============");
+            Console.WriteLine("1. Add Product");
+            Console.WriteLine("2. View Inventory");
+            Console.WriteLine("3. Update Product");
+            Console.WriteLine("4. Remove Product");
+            Console.WriteLine("5. Add Stock");
+            Console.WriteLine("6. Remove Stock");
+            Console.WriteLine("7. Check Low Stock");
+            Console.WriteLine("8. Record Sale");
+            Console.WriteLine("9. View Sales");
+            Console.WriteLine("10. Exit");
+            Console.WriteLine("=======================================");
         }
     }
 }
-

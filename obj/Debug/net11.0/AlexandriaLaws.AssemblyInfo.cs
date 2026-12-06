@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AlexandriaLaws")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6bc9d35060bea7e336de489cd134f61888b57902")]
 [assembly: System.Reflection.AssemblyProductAttribute("AlexandriaLaws")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AlexandriaLaws")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
