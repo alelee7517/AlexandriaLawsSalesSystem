@@ -30,3 +30,8 @@ This is a C# console application designed to help small businesses manage produc
 ## Author
 
 Alexandria Laws
+
+## Project Demonstration
+
+Watch my 5-minute project demonstration:
+https://youtu.be/2inqeCelFSU
